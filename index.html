@@ -12,7 +12,6 @@
 --pink:#ffb7d2;
 --rose:#ff76aa;
 --cream:#fff4f7;
---ink:#28182d;
 }
 
 *{box-sizing:border-box}
@@ -76,11 +75,6 @@ box-shadow:0 18px 60px #09061170;
 backdrop-filter:blur(8px);
 }
 
-.lock-icon{
-font-size:2.5rem;
-margin:12px;
-}
-
 input{
 width:min(290px,100%);
 padding:15px 18px;
@@ -114,7 +108,7 @@ color:#ffd0df;
 font:14px Arial,sans-serif;
 }
 
-#surprise{
+#surprise,#videoPage{
 display:none;
 animation:fade .9s ease;
 }
@@ -157,7 +151,6 @@ border-radius:12px;
 padding:10px 4px 3px;
 color:#ffdae7;
 font:13px Arial,sans-serif;
-letter-spacing:.04em;
 }
 
 .message{
@@ -182,16 +175,48 @@ animation:pulse 1.5s infinite;
 50%{transform:scale(1.12);opacity:.75}
 }
 
+.next-card{
+margin:35px auto;
+padding:30px 20px;
+max-width:600px;
+border:1px solid #ffffff40;
+border-radius:24px;
+background:#ffffff12;
+}
+
+.next-card h2{
+line-height:1.5;
+}
+
+.next-button{
+font-size:1.1rem;
+padding:16px 30px;
+}
+
+.video-box{
+width:100%;
+max-width:650px;
+margin:25px auto;
+padding:10px;
+border-radius:20px;
+background:#ffffff15;
+border:1px solid #ffffff40;
+box-shadow:0 15px 45px #09061170;
+}
+
+video{
+width:100%;
+display:block;
+border-radius:13px;
+background:#000;
+max-height:75vh;
+}
+
 footer{
 margin-top:35px;
 color:#e9bfd0;
 font:12px Arial,sans-serif;
 letter-spacing:.12em;
-}
-
-.small{
-font:12px Arial,sans-serif;
-color:#e6c6d4;
 }
 
 @media(max-width:480px){
@@ -204,12 +229,13 @@ main{padding-top:18px}
 
 <body>
 
-<!-- BACKGROUND MUSIC -->
 <audio id="birthdaySong" loop preload="auto">
-<source src="Pretty Woman.mp3" type="audio/mpeg">
+<source src="./Pretty%20Woman.mp3" type="audio/mpeg">
 </audio>
 
 <main>
+
+<!-- PAGE 1: PASSWORD -->
 
 <section class="panel" id="lock">
 
@@ -217,7 +243,7 @@ main{padding-top:18px}
 
 <div class="eyebrow">A little something for you</div>
 
-<div class="lock-icon">🔐</div>
+<div style="font-size:2.5rem;margin:12px">🔐</div>
 
 <h1>Hey, Surbhi!</h1>
 
@@ -228,12 +254,10 @@ Someone has made a little birthday corner just for you.
 
 <h2>Can you unlock it?</h2>
 
-<input
-id="password"
+<input id="password"
 type="password"
 placeholder="Enter the secret password"
-autocomplete="off"
->
+autocomplete="off">
 
 <br>
 
@@ -243,13 +267,15 @@ Open my surprise ✨
 
 <div id="error" aria-live="polite"></div>
 
-<div class="small">
+<div style="font:12px Arial;color:#e6c6d4">
 Hint: it sounds like your favourite reaction 😂
 </div>
 
 </div>
 </section>
 
+
+<!-- PAGE 1: BIRTHDAY -->
 
 <section id="surprise">
 
@@ -263,7 +289,6 @@ made especially for your day.
 </p>
 
 <div class="heart">♥ ♥ ♥</div>
-
 
 <div class="gallery">
 
@@ -293,7 +318,6 @@ made especially for your day.
 </figure>
 
 </div>
-
 
 <div class="message">
 
@@ -328,8 +352,80 @@ you truly deserve.
 
 </div>
 
+
+<!-- NEXT PAGE BUTTON -->
+
+<div class="next-card">
+
+<div style="font-size:2.5rem">😉</div>
+
+<h2>Chale kya Madam, aage? 😂</h2>
+
+<p>
+Abhi toh ek aur surprise baaki hai!
+</p>
+
+<button class="next-button" onclick="openVideoPage()">
+Chalo dekhte hain! ✨
+</button>
+
+</div>
+
 <footer>
 MADE WITH GOOD WISHES · JUST FOR SURBHI
+</footer>
+
+</section>
+
+
+<!-- PAGE 2: VIDEO -->
+
+<section id="videoPage">
+
+<div class="eyebrow">One more surprise for you</div>
+
+<h1>Wait... There's More! ❤️</h1>
+
+<p class="sub">
+Kuch surprises words mein nahi,
+bas feel kiye jaate hain. 🎬
+</p>
+
+<div class="heart">♥ ♥ ♥</div>
+
+<div class="video-box">
+
+<video id="surpriseVideo"
+controls
+playsinline
+preload="auto">
+
+<source src="./surprise.mp4" type="video/mp4">
+
+Your browser does not support video playback.
+
+</video>
+
+</div>
+
+<div class="message">
+
+<h2>Just For You, Surbhi! 💖</h2>
+
+<p>
+Some people make ordinary moments special.
+May your life always be filled with happiness,
+laughter and beautiful memories.
+</p>
+
+<h2>Once Again, Happy Birthday! 🎂</h2>
+
+<div class="heart">♥</div>
+
+</div>
+
+<footer>
+A LITTLE SURPRISE · MADE WITH GOOD WISHES ❤️
 </footer>
 
 </section>
@@ -339,46 +435,75 @@ MADE WITH GOOD WISHES · JUST FOR SURBHI
 
 <script>
 
+const song = document.getElementById("birthdaySong");
+const video = document.getElementById("surpriseVideo");
+
 function unlock(){
 
 const entered =
-document.getElementById('password').value;
+document.getElementById("password").value;
 
-if(entered.toLowerCase()==='hahaha'){
+if(entered.toLowerCase()==="hahaha"){
 
-document.getElementById('lock').style.display='none';
+document.getElementById("lock").style.display="none";
 
-document.getElementById('surprise').style.display='block';
-
-const song =
-document.getElementById('birthdaySong');
+document.getElementById("surprise").style.display="block";
 
 song.volume=0.7;
 
-song.play().catch(function(error){
-
+song.play().catch(error=>{
 console.log("Audio playback issue:",error);
-
 });
 
 window.scrollTo({
 top:0,
-behavior:'smooth'
+behavior:"smooth"
 });
 
 }else{
 
-document.getElementById('error').textContent=
-'Oops! Not quite. Try again 😂';
+document.getElementById("error").textContent=
+"Oops! Not quite. Try again 😂";
 
 }
 
 }
 
-document.getElementById('password')
-.addEventListener('keydown',function(e){
 
-if(e.key==='Enter'){
+// NEXT PAGE
+
+function openVideoPage(){
+
+// Stop background song
+song.pause();
+song.currentTime=0;
+
+// Hide birthday page
+document.getElementById("surprise").style.display="none";
+
+// Show video page
+document.getElementById("videoPage").style.display="block";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+// Play video with its original audio
+video.muted=false;
+video.play().catch(error=>{
+console.log("Video playback issue:",error);
+});
+
+}
+
+
+// Enter key support
+
+document.getElementById("password")
+.addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
 unlock();
 }
 
