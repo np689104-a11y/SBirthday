@@ -229,8 +229,14 @@ main{padding-top:18px}
 
 <body>
 
+<!-- FIRST SONG -->
 <audio id="birthdaySong" loop preload="auto">
 <source src="./Pretty%20Woman.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SECOND SONG -->
+<audio id="secondSong" preload="auto">
+<source src="./special-song.mp3" type="audio/mpeg">
 </audio>
 
 <main>
@@ -437,6 +443,10 @@ A LITTLE SURPRISE · MADE WITH GOOD WISHES ❤️
 
 const song = document.getElementById("birthdaySong");
 const video = document.getElementById("surpriseVideo");
+const secondSong = document.getElementById("secondSong");
+
+
+// PASSWORD UNLOCK
 
 function unlock(){
 
@@ -474,9 +484,13 @@ document.getElementById("error").textContent=
 
 function openVideoPage(){
 
-// Stop background song
+// Stop first song
 song.pause();
 song.currentTime=0;
+
+// Reset second song
+secondSong.pause();
+secondSong.currentTime=0;
 
 // Hide birthday page
 document.getElementById("surprise").style.display="none";
@@ -489,8 +503,9 @@ top:0,
 behavior:"smooth"
 });
 
-// Play video with its original audio
+// Play video with original audio
 video.muted=false;
+
 video.play().catch(error=>{
 console.log("Video playback issue:",error);
 });
@@ -498,7 +513,32 @@ console.log("Video playback issue:",error);
 }
 
 
-// Enter key support
+// WHEN VIDEO ENDS, PLAY SECOND SONG
+
+video.addEventListener("ended",function(){
+
+console.log("Video finished. Starting second song.");
+
+// Start second song
+secondSong.volume=0.8;
+
+secondSong.play().catch(error=>{
+console.log("Second song playback issue:",error);
+});
+
+});
+
+
+// If video is replayed, stop and reset second song
+video.addEventListener("play",function(){
+
+secondSong.pause();
+secondSong.currentTime=0;
+
+});
+
+
+// ENTER KEY SUPPORT
 
 document.getElementById("password")
 .addEventListener("keydown",function(e){
